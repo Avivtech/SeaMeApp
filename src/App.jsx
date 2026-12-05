@@ -65,7 +65,7 @@ const App = () => (
           <AppRoutes />
         </HashRouter>
       ) : (
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <AppRoutes />
         </BrowserRouter>
       )}

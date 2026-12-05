@@ -37,7 +37,7 @@ const AboutItai = () => {
               <div className="hidden lg:block lg:w-1/4 self-start sticky top-24">
                 <div className="overflow-hidden rounded-2xl shadow-xl">
                   <img 
-                    src="/lovable-uploads/8d85ee89-9bc4-44e8-a4bd-3c7d9c228e49.png" 
+                    src={`${import.meta.env.BASE_URL}lovable-uploads/8d85ee89-9bc4-44e8-a4bd-3c7d9c228e49.png`} 
                     alt="איתי פרי" 
                     className="w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
                   />
@@ -48,14 +48,14 @@ const AboutItai = () => {
               <div className="flex lg:hidden gap-4 mb-8">
                 <div className="w-1/2 overflow-hidden rounded-2xl shadow-xl">
                   <img 
-                    src="/lovable-uploads/8d85ee89-9bc4-44e8-a4bd-3c7d9c228e49.png" 
+                    src={`${import.meta.env.BASE_URL}lovable-uploads/8d85ee89-9bc4-44e8-a4bd-3c7d9c228e49.png`} 
                     alt="איתי פרי" 
                     className="w-full h-auto object-cover"
                   />
                 </div>
                 <div className="w-1/2 overflow-hidden rounded-2xl shadow-xl">
                   <img 
-                    src="/lovable-uploads/adcf69df-a07a-441b-a3cc-287a8f441ca4.png" 
+                    src={`${import.meta.env.BASE_URL}lovable-uploads/adcf69df-a07a-441b-a3cc-287a8f441ca4.png`} 
                     alt="איתי עם ציור של ילדיו" 
                     className="w-full h-auto object-cover"
                   />
@@ -114,7 +114,7 @@ const AboutItai = () => {
               <div className="hidden lg:block lg:w-1/4 self-start sticky top-24">
                 <div className="overflow-hidden rounded-2xl shadow-xl">
                   <img 
-                    src="/lovable-uploads/adcf69df-a07a-441b-a3cc-287a8f441ca4.png" 
+                    src={`${import.meta.env.BASE_URL}lovable-uploads/adcf69df-a07a-441b-a3cc-287a8f441ca4.png`} 
                     alt="איתי עם ציור של ילדיו" 
                     className="w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
                   />

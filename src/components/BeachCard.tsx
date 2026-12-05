@@ -32,12 +32,15 @@ const BeachCard: React.FC<BeachCardProps> = ({ beach, className, style }) => {
   // Get beach image path - extract the beach name's first word for the image filename
   const getBeachImagePath = (beach: any) => {
     if (beach.main_image && beach.main_image !== '') {
-      return beach.main_image;
+      // Data paths are root-relative; prefix the deploy base (e.g. /SeaMeApp/)
+      return beach.main_image.startsWith('/')
+        ? import.meta.env.BASE_URL + beach.main_image.slice(1)
+        : beach.main_image;
     }
     
     // Fallback to naming convention if no main_image specified
     const firstWord = beach.beach_name.split(' ')[1].toLowerCase();
-    return `/beach_images/${firstWord}.jfif`;
+    return `${import.meta.env.BASE_URL}beach_images/${firstWord}.jfif`;
   };
 
   // Check if a value is truthy, handling both boolean true and string "כן"
@@ -68,7 +71,7 @@ const BeachCard: React.FC<BeachCardProps> = ({ beach, className, style }) => {
                 console.error(`Failed to load image for ${beach.beach_name}`);
                 
                 // Try alternative image path
-                const fallbackSrc = `/beach_images/${beach.beach_name.split(' ')[1].toLowerCase()}.jfif`;
+                const fallbackSrc = `${import.meta.env.BASE_URL}beach_images/${beach.beach_name.split(' ')[1].toLowerCase()}.jfif`;
                 const currentSrc = e.currentTarget.src;
                 
                 if (currentSrc !== fallbackSrc) {

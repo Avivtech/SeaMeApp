@@ -5,6 +5,8 @@ import path from 'path';
 import { componentTagger } from "lovable-tagger";
 
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves the site under /SeaMeApp/
+  base: mode === 'development' ? '/' : '/SeaMeApp/',
   plugins: [
     react(),
     mode === 'development' && componentTagger(),

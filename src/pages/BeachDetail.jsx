@@ -50,20 +50,23 @@ const BeachDetail = () => {
     if (!beach) return '';
     
     if (beach.main_image && beach.main_image !== '') {
-      return beach.main_image;
+      // Data paths are root-relative; prefix the deploy base (e.g. /SeaMeApp/)
+      return beach.main_image.startsWith('/')
+        ? import.meta.env.BASE_URL + beach.main_image.slice(1)
+        : beach.main_image;
     }
     
     // Fallback to naming convention if no main_image specified
     // Try to get the second word if it exists
     const words = beach.beach_name.split(' ');
     const imageWord = words.length > 1 ? words[1].toLowerCase() : words[0].toLowerCase();
-    return `/beach_images/${imageWord}.jfif`;
+    return `${import.meta.env.BASE_URL}beach_images/${imageWord}.jfif`;
   };
 
   useEffect(() => {
     const fetchBeachDetail = async () => {
       try {
-        const response = await fetch('/data/beaches.json');
+        const response = await fetch(`${import.meta.env.BASE_URL}data/beaches.json`);
         if (!response.ok) {
           throw new Error('Failed to fetch beaches data');
         }
@@ -231,7 +234,7 @@ const BeachDetail = () => {
                       
                       // Try alternative image sources
                       const fallbackSources = [
-                        `/beach_images/${beach.beach_name.split(' ')[0].toLowerCase()}.jfif`,
+                        `${import.meta.env.BASE_URL}beach_images/${beach.beach_name.split(' ')[0].toLowerCase()}.jfif`,
                         `https://avivtech.github.io/lovable-uploads/${beach.beach_name.replace(/\s/g, '-')}.jpg`,
                         `https://avivtech.github.io/lovable-uploads/${beach.beach_name.replace(/\s/g, '-')}.png`,
                         `https://avivtech.github.io/lovable-uploads/${beach.beach_name.replace(/\s/g, '_')}.jpg`,

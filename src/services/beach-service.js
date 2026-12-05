@@ -8,7 +8,7 @@ export async function fetchBeaches() {
     const paths = [
       './data/beaches.json',
       '../data/beaches.json',
-      '/data/beaches.json',
+      `${import.meta.env.BASE_URL}data/beaches.json`,
       'data/beaches.json',
       './public/data/beaches.json'
     ];
