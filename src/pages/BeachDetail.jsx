@@ -71,7 +71,7 @@ const BeachDetail = () => {
         
         // Find the beach with the matching name
         const foundBeach = beaches.find((b) => 
-          b.beach_name === decodeURIComponent(beachName || '')
+          b.beach_name === (beachName || '')
         );
         
         if (foundBeach) {
@@ -183,7 +183,7 @@ const BeachDetail = () => {
           <div className="text-center p-8 bg-gray-50 rounded-lg max-w-md">
             <h2 className="text-2xl font-bold mb-3">חוף לא נמצא</h2>
             <p className="text-gray-600 mb-6">
-              לא נמצא חוף בשם "{decodeURIComponent(beachName || '')}".
+              לא נמצא חוף בשם "{(beachName || '')}".
             </p>
             <Link to="/">
               <Button>חזרה לדף הבית</Button>
